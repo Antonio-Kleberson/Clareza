@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ====== Clareza — Tokens de Cor (HSL) ======
+   A UI usa hsl(var(--token)) via Tailwind.
+   Ajuste aqui e toda a UI acompanha. 
+*/
+:root {
+  /* Base (claro) */
+  --background: 0 0% 100%;
+  --foreground: 222 47% 11%; /* slate-900 */
+
+  /* Borda / Inputs / Ring */
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 213 80% 23%; /* usa o azul da marca */
+
+  /* Primária (Azul Marinho da logo) */
+  --primary: 213 80% 23%;            /* ~#0f3a68 */
+  --primary-foreground: 210 40% 98%; /* quase branco */
+
+  /* Secundária (Superfície clara) */
+  --secondary: 0 0% 100%;
+  --secondary-foreground: 222 47% 11%;
+
+  /* Acento (Verde da logo) */
+  --accent: 152 58% 41%;             /* verde marca ~#1FAE6C */
+  --accent-foreground: 0 0% 100%;
+
+  /* Estados */
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+
+  --success: 142 72% 45%;            /* tailwind emerald-500 */
+  --success-foreground: 144 100% 98%;
+
+  --warning: 38 92% 50%;             /* amber-500 */
+  --warning-foreground: 20 14% 4%;
+
+  --info: 213 94% 68%;               /* sky-400/500 mix */
+  --info-foreground: 222 47% 11%;
+
+  /* Superfícies */
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+
+  /* Radius */
+  --radius: 0.75rem;
+
+  --chart-1: 213 80% 35%;   /* azul médio para linhas/colunas */
+  --chart-2: 152 58% 41%;   /* verde */
+  --chart-3: 38 92% 50%;    /* amarelo */
+  --chart-4: 0 84% 60%;     /* vermelho */
+  --chart-5: 271 81% 56%;   /* roxo */
+
+}
+
+/* Dark (se você utilizar) */
+.dark {
+  --background: 222 47% 11%;
+  --foreground: 210 40% 98%;
+
+  --border: 217 33% 17%;
+  --input: 217 33% 17%;
+  --ring: 213 80% 53%;
+
+  --primary: 213 80% 53%;            /* azul mais vivo no dark */
+  --primary-foreground: 210 40% 98%;
+
+  --secondary: 217 33% 17%;
+  --secondary-foreground: 210 40% 98%;
+
+  --accent: 152 58% 41%;
+  --accent-foreground: 0 0% 100%;
+
+  --muted: 217 33% 17%;
+  --muted-foreground: 215 20% 65%;
+
+  --popover: 222 47% 11%;
+  --popover-foreground: 210 40% 98%;
+
+  --card: 222 47% 11%;
+  --card-foreground: 210 40% 98%;
+
+  --destructive: 0 62% 40%;
+  --destructive-foreground: 210 40% 98%;
+
+  --success: 142 72% 40%;
+  --success-foreground: 210 40% 98%;
+
+  --warning: 38 92% 50%;
+  --warning-foreground: 222 47% 11%;
+
+  --info: 213 94% 68%;
+  --info-foreground: 222 47% 11%;
+
+  --chart-1: 213 90% 60%;
+  --chart-2: 152 60% 52%;
+  --chart-3: 38 95% 58%;
+  --chart-4: 0 84% 62%;
+  --chart-5: 271 81% 66%;
+}
+
+/* Fonte de sistema + melhorias de renderização */
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
