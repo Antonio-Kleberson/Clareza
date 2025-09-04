@@ -55,12 +55,12 @@ function PurchaseForm({ products, purchases, onSaved }) {
     return (u && est) ? listSuppliers(u, est) : []
   }, [onSaved?.userId, onSaved?.estId])
 
-  const [date, setDate] = React.useState(() => new Date().toISOString().slice(0,10))
+  const [date, setDate] = React.useState(() => new Date().toISOString().slice(0, 10))
   const [supplier, setSupplier] = React.useState('')
   const [invoice, setInvoice] = React.useState('')
   const [notes, setNotes] = React.useState('')
   const [items, setItems] = React.useState([
-    { id: crypto.randomUUID(), productId: preId, brand: '', qty: '', unit: (products.find(p=>p.id===preId)?.unit || 'kg'), unitPrice: '' }
+    { id: crypto.randomUUID(), productId: preId, brand: '', qty: '', unit: (products.find(p => p.id === preId)?.unit || 'kg'), unitPrice: '' }
   ])
   const [saving, setSaving] = React.useState(false)
 
@@ -86,20 +86,20 @@ function PurchaseForm({ products, purchases, onSaved }) {
     return () => window.removeEventListener('keydown', handler)
   }, [])
 
-  const total = items.reduce((sum, r) => sum + (Number(r.qty||0) * Number(r.unitPrice||0)), 0)
+  const total = items.reduce((sum, r) => sum + (Number(r.qty || 0) * Number(r.unitPrice || 0)), 0)
 
   const submit = async (e) => {
     e.preventDefault()
     const valid = items
       .map(r => ({
         ...r,
-        qty: Number(r.qty||0),
-        unitPrice: Number(r.unitPrice||0)
+        qty: Number(r.qty || 0),
+        unitPrice: Number(r.unitPrice || 0)
       }))
-      .filter(r => r.productId && r.qty>0 && r.unitPrice>0)
+      .filter(r => r.productId && r.qty > 0 && r.unitPrice > 0)
 
     if (!valid.length) {
-      toast({ variant:'destructive', title:'Não foi possível salvar', description:'Inclua ao menos 1 item com quantidade e preço.' })
+      toast({ variant: 'destructive', title: 'Não foi possível salvar', description: 'Inclua ao menos 1 item com quantidade e preço.' })
       return
     }
 
@@ -108,13 +108,13 @@ function PurchaseForm({ products, purchases, onSaved }) {
       await addPurchase(onSaved.userId, onSaved.estId, {
         date, supplier, invoice, notes, items: valid
       })
-      setItems([{ id: crypto.randomUUID(), productId: '', brand:'', qty: '', unit: 'kg', unitPrice: '' }])
+      setItems([{ id: crypto.randomUUID(), productId: '', brand: '', qty: '', unit: 'kg', unitPrice: '' }])
       setNotes(''); setSupplier(''); setInvoice('')
       onSaved?.onDone?.()
-      toast({ variant:'success', title:'Compra registrada', description:`Total R$ ${total.toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2})}` })
+      toast({ variant: 'success', title: 'Compra registrada', description: `Total R$ ${total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` })
     } catch (e2) {
       console.error(e2)
-      toast({ variant:'destructive', title:'Falha ao salvar compra', description:'Tente novamente.' })
+      toast({ variant: 'destructive', title: 'Falha ao salvar compra', description: 'Tente novamente.' })
     } finally {
       setSaving(false)
     }
@@ -125,7 +125,7 @@ function PurchaseForm({ products, purchases, onSaved }) {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
         <FormField label="Data" htmlFor="p-date">
           <input id="p-date" type="date" className="h-10 w-full rounded-md border bg-background px-3"
-                 value={date} onChange={e=>setDate(e.target.value)} required />
+            value={date} onChange={e => setDate(e.target.value)} required />
         </FormField>
         <FormField label="Fornecedor" htmlFor="p-supplier">
           <input
@@ -133,7 +133,7 @@ function PurchaseForm({ products, purchases, onSaved }) {
             list="supplier-datalist"
             className="h-10 w-full rounded-md border bg-background px-3"
             value={supplier}
-            onChange={e=>setSupplier(e.target.value)}
+            onChange={e => setSupplier(e.target.value)}
             placeholder="Opcional"
           />
           <datalist id="supplier-datalist">
@@ -142,11 +142,11 @@ function PurchaseForm({ products, purchases, onSaved }) {
         </FormField>
         <FormField label="Nº da nota" htmlFor="p-invoice">
           <input id="p-invoice" className="h-10 w-full rounded-md border bg-background px-3"
-                 value={invoice} onChange={e=>setInvoice(e.target.value)} placeholder="Opcional" />
+            value={invoice} onChange={e => setInvoice(e.target.value)} placeholder="Opcional" />
         </FormField>
         <FormField label="Observações" htmlFor="p-notes">
           <input id="p-notes" className="h-10 w-full rounded-md border bg-background px-3"
-                 value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Opcional" />
+            value={notes} onChange={e => setNotes(e.target.value)} placeholder="Opcional" />
         </FormField>
       </div>
 
@@ -169,11 +169,11 @@ function PurchaseForm({ products, purchases, onSaved }) {
                     id={`pp-${r.id}`}
                     className="w-full border rounded-md px-3 py-2 bg-background"
                     value={r.productId}
-                    onChange={e=>{
+                    onChange={e => {
                       const val = e.target.value
-                      setItems(v=>v.map(x=>{
+                      setItems(v => v.map(x => {
                         if (x.id !== r.id) return x
-                        const prod = products.find(p=>p.id===val)
+                        const prod = products.find(p => p.id === val)
                         const lastBrand = getBrandSuggestions(purchases, val).slice(-1)[0] || ''
                         return { ...x, productId: val, unit: (prod?.unit || x.unit), brand: x.brand || lastBrand }
                       }))
@@ -195,11 +195,11 @@ function PurchaseForm({ products, purchases, onSaved }) {
                     list={`brand-suggest-${r.id}`}
                     className="h-10 w-full rounded-md border bg-background px-3"
                     value={r.brand}
-                    onChange={e=>setItems(v=>v.map(x=>x.id===r.id?{...x, brand:e.target.value}:x))}
+                    onChange={e => setItems(v => v.map(x => x.id === r.id ? { ...x, brand: e.target.value } : x))}
                     placeholder="Ex.: Tio João"
                   />
                   <datalist id={`brand-suggest-${r.id}`}>
-                    {suggestions.map((b,i)=><option key={`${r.id}-b-${i}`} value={b} />)}
+                    {suggestions.map((b, i) => <option key={`${r.id}-b-${i}`} value={b} />)}
                   </datalist>
                 </FormField>
               </div>
@@ -210,14 +210,14 @@ function PurchaseForm({ products, purchases, onSaved }) {
                   <input
                     id={`pq-${r.id}`}
                     type="number"
-                    step={ (r.unit || product?.unit || 'kg') === 'un' ? 1 : 0.001 }
-                    min={ (r.unit || product?.unit || 'kg') === 'un' ? 1 : 0 }
+                    step={(r.unit || product?.unit || 'kg') === 'un' ? 1 : 0.001}
+                    min={(r.unit || product?.unit || 'kg') === 'un' ? 1 : 0}
                     inputMode="decimal"
                     className="h-10 w-full rounded-md border bg-background px-3"
                     value={r.qty}
-                    onChange={e=>{
+                    onChange={e => {
                       const raw = e.target.value
-                      setItems(v=>v.map(x=>{
+                      setItems(v => v.map(x => {
                         if (x.id !== r.id) return x
                         const unit = x.unit || product?.unit || 'kg'
                         if (unit === 'un') {
@@ -239,9 +239,9 @@ function PurchaseForm({ products, purchases, onSaved }) {
                     id={`pu-${r.id}`}
                     className="h-10 w-full rounded-md border bg-background px-3"
                     value={r.unit}
-                    onChange={e=>{
+                    onChange={e => {
                       const newUnit = e.target.value
-                      setItems(v=>v.map(x=>{
+                      setItems(v => v.map(x => {
                         if (x.id !== r.id) return x
                         let qty = x.qty
                         if (newUnit === 'un') {
@@ -267,19 +267,19 @@ function PurchaseForm({ products, purchases, onSaved }) {
                     inputMode="decimal"
                     className="h-10 w-full rounded-md border bg-background px-3"
                     value={r.unitPrice}
-                    onChange={e=>setItems(v=>v.map(x=>x.id===r.id?{...x, unitPrice:e.target.value}:x))}
+                    onChange={e => setItems(v => v.map(x => x.id === r.id ? { ...x, unitPrice: e.target.value } : x))}
                     placeholder="ex: 6.50"
                   />
                   {hasLast && (
                     <div className={`mt-1 text-xs ${delta > 0 ? 'text-red-600' : 'text-green-600'}`}>
-                      {delta === null ? null : `${delta>0?'+':''}R$ ${delta.toFixed(2)} (${deltaPct>0?'+':''}${deltaPct.toFixed(1)}%)`}
+                      {delta === null ? null : `${delta > 0 ? '+' : ''}R$ ${delta.toFixed(2)} (${deltaPct > 0 ? '+' : ''}${deltaPct.toFixed(1)}%)`}
                     </div>
                   )}
                 </FormField>
               </div>
 
               <div className="col-span-6 md:col-span-1">
-                <Button type="button" variant="destructive" onClick={()=>rmRow(r.id)} className="w-full">
+                <Button type="button" variant="destructive" onClick={() => rmRow(r.id)} className="w-full">
                   <Trash2 className="h-4 w-4" />
                 </Button>
               </div>
@@ -293,7 +293,7 @@ function PurchaseForm({ products, purchases, onSaved }) {
           <Plus className="h-4 w-4 mr-2" /> Adicionar item
         </Button>
         <Button id="purchase-submit-btn" type="submit" disabled={saving} title="Atalho: Ctrl/Cmd+S">
-          <Save className="h-4 w-4 mr-2" /> {saving ? 'Salvando…' : `Salvar (Total R$ ${total.toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2})})`}
+          <Save className="h-4 w-4 mr-2" /> {saving ? 'Salvando…' : `Salvar (Total R$ ${total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })})`}
         </Button>
       </div>
     </form>
@@ -302,36 +302,36 @@ function PurchaseForm({ products, purchases, onSaved }) {
 
 function ReturnForm({ products, onSaved }) {
   const { toast } = useToast()
-  const [date, setDate] = React.useState(() => new Date().toISOString().slice(0,10))
+  const [date, setDate] = React.useState(() => new Date().toISOString().slice(0, 10))
   const [reason, setReason] = React.useState('avaria')
   const [notes, setNotes] = React.useState('')
-  const [items, setItems] = React.useState([{ id: crypto.randomUUID(), productId:'', qty:'', unit:'kg' }])
+  const [items, setItems] = React.useState([{ id: crypto.randomUUID(), productId: '', qty: '', unit: 'kg' }])
   const [saving, setSaving] = React.useState(false)
 
-  const addRow = () => setItems(v=>[...v,{ id: crypto.randomUUID(), productId:'', qty:'', unit:'kg' }])
-  const rmRow = (id) => setItems(v => v.length>1 ? v.filter(r=>r.id!==id) : v)
+  const addRow = () => setItems(v => [...v, { id: crypto.randomUUID(), productId: '', qty: '', unit: 'kg' }])
+  const rmRow = (id) => setItems(v => v.length > 1 ? v.filter(r => r.id !== id) : v)
 
   const submit = async (e) => {
     e.preventDefault()
     const valid = items
-      .map(r => ({ ...r, qty: Number(r.qty||0) }))
-      .filter(r => r.productId && r.qty>0)
+      .map(r => ({ ...r, qty: Number(r.qty || 0) }))
+      .filter(r => r.productId && r.qty > 0)
 
     if (!valid.length) {
-      toast({ variant:'destructive', title:'Não foi possível salvar', description:'Inclua ao menos 1 item com quantidade.' })
+      toast({ variant: 'destructive', title: 'Não foi possível salvar', description: 'Inclua ao menos 1 item com quantidade.' })
       return
     }
 
     try {
       setSaving(true)
       await addReturn(onSaved.userId, onSaved.estId, { date, reason, notes, items: valid })
-      setItems([{ id: crypto.randomUUID(), productId:'', qty:'', unit:'kg' }])
+      setItems([{ id: crypto.randomUUID(), productId: '', qty: '', unit: 'kg' }])
       setNotes('')
       onSaved?.onDone?.()
-      toast({ variant:'success', title:'Devolução registrada' })
+      toast({ variant: 'success', title: 'Devolução registrada' })
     } catch (e2) {
       console.error(e2)
-      toast({ variant:'destructive', title:'Falha ao salvar devolução', description:'Tente novamente.' })
+      toast({ variant: 'destructive', title: 'Falha ao salvar devolução', description: 'Tente novamente.' })
     } finally {
       setSaving(false)
     }
@@ -342,11 +342,11 @@ function ReturnForm({ products, onSaved }) {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         <FormField label="Data" htmlFor="r-date">
           <input id="r-date" type="date" className="h-10 w-full rounded-md border bg-background px-3"
-                 value={date} onChange={e=>setDate(e.target.value)} required />
+            value={date} onChange={e => setDate(e.target.value)} required />
         </FormField>
         <FormField label="Motivo" htmlFor="r-reason">
           <select id="r-reason" className="h-10 w-full rounded-md border bg-background px-3"
-                  value={reason} onChange={e=>setReason(e.target.value)}>
+            value={reason} onChange={e => setReason(e.target.value)}>
             <option key="mot-avaria" value="avaria">Avaria</option>
             <option key="mot-venc" value="vencido">Vencido</option>
             <option key="mot-erro" value="erro_lancamento">Erro de lançamento</option>
@@ -356,7 +356,7 @@ function ReturnForm({ products, onSaved }) {
         </FormField>
         <FormField label="Observações" htmlFor="r-notes">
           <input id="r-notes" className="h-10 w-full rounded-md border bg-background px-3"
-                 value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Opcional" />
+            value={notes} onChange={e => setNotes(e.target.value)} placeholder="Opcional" />
         </FormField>
       </div>
 
@@ -366,7 +366,7 @@ function ReturnForm({ products, onSaved }) {
             <div className="col-span-12 md:col-span-6">
               <FormField label="Produto" htmlFor={`rp-${r.id}`}>
                 <select id={`rp-${r.id}`} className="w-full border rounded-md px-3 py-2 bg-background"
-                        value={r.productId} onChange={e=>setItems(v=>v.map(x=>x.id===r.id?{...x, productId:e.target.value}:x))}>
+                  value={r.productId} onChange={e => setItems(v => v.map(x => x.id === r.id ? { ...x, productId: e.target.value } : x))}>
                   <option key="__none" value="">Selecione…</option>
                   {products.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
                 </select>
@@ -375,21 +375,21 @@ function ReturnForm({ products, onSaved }) {
             <div className="col-span-6 md:col-span-3">
               <FormField label="Quantidade" htmlFor={`rq-${r.id}`}>
                 <input id={`rq-${r.id}`} type="number" step="0.001" inputMode="decimal"
-                       className="h-10 w-full rounded-md border bg-background px-3"
-                       value={r.qty} onChange={e=>setItems(v=>v.map(x=>x.id===r.id?{...x, qty:e.target.value}:x))}
-                       placeholder="ex: 1" />
+                  className="h-10 w-full rounded-md border bg-background px-3"
+                  value={r.qty} onChange={e => setItems(v => v.map(x => x.id === r.id ? { ...x, qty: e.target.value } : x))}
+                  placeholder="ex: 1" />
               </FormField>
             </div>
             <div className="col-span-6 md:col-span-2">
               <FormField label="Unidade" htmlFor={`ru-${r.id}`}>
                 <select id={`ru-${r.id}`} className="h-10 w-full rounded-md border bg-background px-3"
-                        value={r.unit} onChange={e=>setItems(v=>v.map(x=>x.id===r.id?{...x, unit:e.target.value}:x))}>
+                  value={r.unit} onChange={e => setItems(v => v.map(x => x.id === r.id ? { ...x, unit: e.target.value } : x))}>
                   {UNITS.map(u => <option key={u} value={u}>{u}</option>)}
                 </select>
               </FormField>
             </div>
             <div className="col-span-6 md:col-span-1">
-              <Button type="button" variant="destructive" onClick={()=>rmRow(r.id)} className="w-full">
+              <Button type="button" variant="destructive" onClick={() => rmRow(r.id)} className="w-full">
                 <Trash2 className="h-4 w-4" />
               </Button>
             </div>
@@ -417,7 +417,7 @@ function EditPurchaseDialog({ open, onOpenChange, purchase, products, onSave }) 
   if (!open || !purchase) return null
   const changeItem = (idx, patch) => {
     setForm(f => {
-      const next = { ...f, items: f.items.map((it,i)=> i===idx ? {...it, ...patch} : it) }
+      const next = { ...f, items: f.items.map((it, i) => i === idx ? { ...it, ...patch } : it) }
       return next
     })
   }
@@ -426,31 +426,31 @@ function EditPurchaseDialog({ open, onOpenChange, purchase, products, onSave }) 
 
   return (
     <div className="fixed inset-0 z-[70]">
-      <div className="absolute inset-0 bg-black/40" onClick={()=>onOpenChange(false)} />
+      <div className="absolute inset-0 bg-black/40" onClick={() => onOpenChange(false)} />
       <div className="absolute inset-x-4 top-[8vh] mx-auto max-w-3xl rounded-lg border bg-background p-4 shadow-xl">
         <h3 className="text-base font-semibold">Editar compra</h3>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mt-3">
           <FormField label="Data">
             <input type="date" className="h-10 w-full rounded-md border bg-background px-3"
-                   value={form.date} onChange={e=>setForm(f=>({...f, date:e.target.value}))} />
+              value={form.date} onChange={e => setForm(f => ({ ...f, date: e.target.value }))} />
           </FormField>
           <FormField label="Fornecedor">
             <input className="h-10 w-full rounded-md border bg-background px-3"
-                   value={form.supplier||''} onChange={e=>setForm(f=>({...f, supplier:e.target.value}))} />
+              value={form.supplier || ''} onChange={e => setForm(f => ({ ...f, supplier: e.target.value }))} />
           </FormField>
           <FormField label="Nota">
             <input className="h-10 w-full rounded-md border bg-background px-3"
-                   value={form.invoice||''} onChange={e=>setForm(f=>({...f, invoice:e.target.value}))} />
+              value={form.invoice || ''} onChange={e => setForm(f => ({ ...f, invoice: e.target.value }))} />
           </FormField>
           <FormField label="Observações">
             <input className="h-10 w-full rounded-md border bg-background px-3"
-                   value={form.notes||''} onChange={e=>setForm(f=>({...f, notes:e.target.value}))} />
+              value={form.notes || ''} onChange={e => setForm(f => ({ ...f, notes: e.target.value }))} />
           </FormField>
         </div>
 
         <div className="mt-4 space-y-3 max-h-[50vh] overflow-auto pr-1">
           {form.items.map((it, idx) => {
-            const prod = products.find(p=>p.id===it.productId)
+            const prod = products.find(p => p.id === it.productId)
             return (
               <div key={idx} className="grid grid-cols-12 gap-2 items-end">
                 <div className="col-span-12 md:col-span-4">
@@ -458,7 +458,7 @@ function EditPurchaseDialog({ open, onOpenChange, purchase, products, onSave }) 
                     <select
                       className="w-full border rounded-md px-3 py-2 bg-background"
                       value={it.productId}
-                      onChange={e=>changeItem(idx, { productId: e.target.value })}
+                      onChange={e => changeItem(idx, { productId: e.target.value })}
                     >
                       {products.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
                     </select>
@@ -466,10 +466,10 @@ function EditPurchaseDialog({ open, onOpenChange, purchase, products, onSave }) 
                 </div>
                 <div className="col-span-6 md:col-span-2">
                   <FormField label="Qtd">
-                    <input type="number" step={ (it.unit || prod?.unit || 'kg') === 'un' ? 1 : 0.001 }
-                           className="h-10 w-full rounded-md border bg-background px-3"
-                           value={it.qty}
-                           onChange={e=>changeItem(idx, { qty: e.target.value })}
+                    <input type="number" step={(it.unit || prod?.unit || 'kg') === 'un' ? 1 : 0.001}
+                      className="h-10 w-full rounded-md border bg-background px-3"
+                      value={it.qty}
+                      onChange={e => changeItem(idx, { qty: e.target.value })}
                     />
                   </FormField>
                 </div>
@@ -478,7 +478,7 @@ function EditPurchaseDialog({ open, onOpenChange, purchase, products, onSave }) 
                     <select
                       className="h-10 w-full rounded-md border bg-background px-3"
                       value={it.unit}
-                      onChange={e=>changeItem(idx, { unit: e.target.value })}
+                      onChange={e => changeItem(idx, { unit: e.target.value })}
                     >
                       {UNITS.map(u => <option key={u} value={u}>{u}</option>)}
                     </select>
@@ -487,8 +487,8 @@ function EditPurchaseDialog({ open, onOpenChange, purchase, products, onSave }) 
                 <div className="col-span-6 md:col-span-2">
                   <FormField label="Preço unit. (R$)">
                     <input type="number" step="0.01" className="h-10 w-full rounded-md border bg-background px-3"
-                           value={it.unitPrice}
-                           onChange={e=>changeItem(idx, { unitPrice: e.target.value })}
+                      value={it.unitPrice}
+                      onChange={e => changeItem(idx, { unitPrice: e.target.value })}
                     />
                   </FormField>
                 </div>
@@ -498,7 +498,7 @@ function EditPurchaseDialog({ open, onOpenChange, purchase, products, onSave }) 
         </div>
 
         <div className="mt-4 flex justify-end gap-2">
-          <Button variant="secondary" onClick={()=>onOpenChange(false)}>Cancelar</Button>
+          <Button variant="secondary" onClick={() => onOpenChange(false)}>Cancelar</Button>
           <Button onClick={handleSave}><Save className="h-4 w-4 mr-2" /> Salvar</Button>
         </div>
       </div>
@@ -523,7 +523,7 @@ export default function PurchasesPage() {
       setProducts([]); setPurchases([]); setReturns([]); return
     }
     const list = listProducts(user.id, currentEstablishment.id).slice()
-      .sort((a, b) => (a.name||'').localeCompare(b.name||'', 'pt', { sensitivity:'base' }))
+      .sort((a, b) => (a.name || '').localeCompare(b.name || '', 'pt', { sensitivity: 'base' }))
     setProducts(list)
     setPurchases(listPurchases(user.id, currentEstablishment.id))
     setReturns(listReturns(user.id, currentEstablishment.id))
@@ -536,10 +536,10 @@ export default function PurchasesPage() {
     return (
       <div className="space-y-1 text-xs">
         {(row.items || []).map((it, idx) => {
-          const prod = products.find(p=>p.id===it.productId)
+          const prod = products.find(p => p.id === it.productId)
           // último preço antes desta compra
           const previous = getLastPrice(
-            purchases.filter(p=>p.id !== row.id), // ignora a própria
+            purchases.filter(p => p.id !== row.id), // ignora a própria
             it.productId,
             it.brand || undefined
           )
@@ -557,7 +557,7 @@ export default function PurchasesPage() {
               </div>
               {hasPrev ? (
                 <div className={`shrink-0 ${delta > 0 ? 'text-red-600' : 'text-green-600'}`}>
-                  {delta>0?'+':''}R$ {delta.toFixed(2)}
+                  {delta > 0 ? '+' : ''}R$ {delta.toFixed(2)}
                 </div>
               ) : <div className="shrink-0 text-muted-foreground">—</div>}
             </div>
@@ -571,21 +571,24 @@ export default function PurchasesPage() {
     { key: 'date', header: 'Data' },
     { key: 'supplier', header: 'Fornecedor', render: r => r.supplier || '—' },
     { key: 'invoice', header: 'Nota', render: r => r.invoice || '—' },
-    { key: 'total', header: 'Total', render: r =>
-      'R$ ' + (r.items||[]).reduce((s,it)=>s + Number(it.qty||0)*Number(it.unitPrice||0),0)
-        .toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2})
+    {
+      key: 'total', header: 'Total', render: r =>
+        'R$ ' + (r.items || []).reduce((s, it) => s + Number(it.qty || 0) * Number(it.unitPrice || 0), 0)
+          .toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
     },
     { key: 'details', header: 'Itens (preço / variação R$)', render: (r) => <PurchaseItemsCell row={r} /> },
-    { key: 'actions', header: 'Ações', className:'w-[220px]', render: (row) => (
-      <div className="flex flex-wrap gap-2">
-        <Button variant="secondary" onClick={() => { setEditing(row); setEditOpen(true) }} className="inline-flex items-center gap-2">
-          <Edit3 className="h-4 w-4" /> Editar
-        </Button>
-        <Button variant="destructive" onClick={() => setConfirmDel(row)} className="inline-flex items-center gap-2">
-          <Trash2 className="h-4 w-4" /> Excluir
-        </Button>
-      </div>
-    )},
+    {
+      key: 'actions', header: 'Ações', className: 'w-[220px]', render: (row) => (
+        <div className="flex flex-wrap gap-2">
+          <Button variant="secondary" onClick={() => { setEditing(row); setEditOpen(true) }} className="inline-flex items-center gap-2">
+            <Edit3 className="h-4 w-4" /> Editar
+          </Button>
+          <Button variant="destructive" onClick={() => setConfirmDel(row)} className="inline-flex items-center gap-2">
+            <Trash2 className="h-4 w-4" /> Excluir
+          </Button>
+        </div>
+      )
+    },
   ]
 
   const columnsRet = [
@@ -599,12 +602,12 @@ export default function PurchasesPage() {
     if (!confirmDel) return
     try {
       deletePurchase(user.id, currentEstablishment.id, confirmDel.id)
-      toast({ variant:'success', title:'Compra excluída' })
+      toast({ variant: 'success', title: 'Compra excluída' })
       setConfirmDel(null)
       reload()
     } catch (e) {
       console.error(e)
-      toast({ variant:'destructive', title:'Falha ao excluir compra' })
+      toast({ variant: 'destructive', title: 'Falha ao excluir compra' })
     }
   }
 
@@ -623,13 +626,13 @@ export default function PurchasesPage() {
           brand: it.brand
         })),
       })
-      toast({ variant:'success', title:'Compra atualizada' })
+      toast({ variant: 'success', title: 'Compra atualizada' })
       setEditOpen(false)
       setEditing(null)
       reload()
     } catch (e) {
       console.error(e)
-      toast({ variant:'destructive', title:'Falha ao atualizar compra' })
+      toast({ variant: 'destructive', title: 'Falha ao atualizar compra' })
     }
   }
 
@@ -643,12 +646,12 @@ export default function PurchasesPage() {
       >
         <div className="flex gap-1 rounded-xl border bg-muted/30 p-1">
           <button
-            className={`rounded-lg px-3 py-1.5 text-xs sm:text-sm ${tab==='compras' ? 'bg-primary text-primary-foreground shadow-sm' : 'hover:bg-muted'}`}
-            onClick={()=>setTab('compras')}
+            className={`rounded-lg px-3 py-1.5 text-xs sm:text-sm ${tab === 'compras' ? 'bg-primary text-primary-foreground shadow-sm' : 'hover:bg-muted'}`}
+            onClick={() => setTab('compras')}
           >Compras</button>
           <button
-            className={`rounded-lg px-3 py-1.5 text-xs sm:text-sm ${tab==='devolucoes' ? 'bg-primary text-primary-foreground shadow-sm' : 'hover:bg-muted'}`}
-            onClick={()=>setTab('devolucoes')}
+            className={`rounded-lg px-3 py-1.5 text-xs sm:text-sm ${tab === 'devolucoes' ? 'bg-primary text-primary-foreground shadow-sm' : 'hover:bg-muted'}`}
+            onClick={() => setTab('devolucoes')}
           >Devoluções</button>
         </div>
       </PageHeader>
@@ -668,16 +671,16 @@ export default function PurchasesPage() {
             <h3 className="font-semibold mb-3">Histórico de compras</h3>
             <DataTable
               columns={columnsPurch}
-              data={purchases.map(p=>({ ...p, id:p.id }))}
-              rowKey={r=>r.id}
-              empty={{ title:'Sem compras', description:'Registre sua primeira compra para ver aqui.' }}
+              data={purchases.map(p => ({ ...p, id: p.id }))}
+              rowKey={r => r.id}
+              empty={{ title: 'Sem compras', description: 'Registre sua primeira compra para ver aqui.' }}
               mobileRender={r => (
                 <>
                   <div className="flex items-center justify-between">
                     <div className="font-medium">{r.date}</div>
                     <div className="text-sm">
-                      R$ {(r.items||[]).reduce((s,it)=>s + Number(it.qty||0)*Number(it.unitPrice||0),0)
-                        .toLocaleString(undefined,{minimumFractionDigits:2, maximumFractionDigits:2})}
+                      R$ {(r.items || []).reduce((s, it) => s + Number(it.qty || 0) * Number(it.unitPrice || 0), 0)
+                        .toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </div>
                   </div>
                   <div className="text-xs text-muted-foreground">
@@ -711,9 +714,9 @@ export default function PurchasesPage() {
             <h3 className="font-semibold mb-3">Histórico de devoluções</h3>
             <DataTable
               columns={columnsRet}
-              data={returns.map(r=>({ ...r, id:r.id }))}
-              rowKey={r=>r.id}
-              empty={{ title:'Sem devoluções', description:'Registre sua primeira devolução para ver aqui.' }}
+              data={returns.map(r => ({ ...r, id: r.id }))}
+              rowKey={r => r.id}
+              empty={{ title: 'Sem devoluções', description: 'Registre sua primeira devolução para ver aqui.' }}
               mobileRender={r => (
                 <>
                   <div className="flex items-center justify-between">
@@ -732,7 +735,7 @@ export default function PurchasesPage() {
 
       <ConfirmDialog
         open={!!confirmDel}
-        onOpenChange={(o)=>!o && setConfirmDel(null)}
+        onOpenChange={(o) => !o && setConfirmDel(null)}
         title="Excluir compra?"
         description="Esta operação remove a compra do histórico. O estoque será recalculado com base nos demais registros."
         confirmText="Excluir"

@@ -106,7 +106,7 @@ function ProductForm({ value, setValue, onSave, onCancel, editing }) {
             onChange={(e) => handleChange('unit', e.target.value)}
             className="h-10 w-full rounded-md border bg-background px-3"
           >
-            {UNITS.map(u => <option key={u}>{u}</option>)}
+            {UNITS.map(u => <option key={u} value={u}>{u}</option>)}
           </select>
         </FormField>
       </div>
@@ -200,7 +200,7 @@ function ProductForm({ value, setValue, onSave, onCancel, editing }) {
             }
             className="h-10 w-full rounded-md border bg-background px-3"
           >
-            {UNITS.map(u => <option key={u}>{u}</option>)}
+            {UNITS.map(u => <option key={u} value={u}>{u}</option>)}
           </select>
         </FormField>
       </div>
@@ -240,7 +240,7 @@ function ProductForm({ value, setValue, onSave, onCancel, editing }) {
             }
             className="h-10 w-full rounded-md border bg-background px-3"
           >
-            {UNITS.map(u => <option key={u}>{u}</option>)}
+            {UNITS.map(u => <option key={u} value={u}>{u}</option>)}
           </select>
         </FormField>
 
@@ -296,7 +296,7 @@ function ProductForm({ value, setValue, onSave, onCancel, editing }) {
                 }
                 className="h-10 w-full rounded-md border bg-background px-3"
               >
-                {UNITS.map(u => <option key={u}>{u}</option>)}
+                {UNITS.map(u => <option key={u} value={u}>{u}</option>)}
               </select>
             </FormField>
           </div>
@@ -334,7 +334,7 @@ function ProductForm({ value, setValue, onSave, onCancel, editing }) {
                 }
                 className="h-10 w-full rounded-md border bg-background px-3"
               >
-                {UNITS.map(u => <option key={u}>{u}</option>)}
+                {UNITS.map(u => <option key={u} value={u}>{u}</option>)}
               </select>
             </FormField>
           </div>
@@ -435,7 +435,7 @@ function ConsumptionRow({ products, value, onChange, onRemove }) {
             value={inferredUnit}
             onChange={e => onChange({ ...value, unit: e.target.value })}
           >
-            {UNITS.map(u => <option key={u}>{u}</option>)}
+            {UNITS.map(u => <option key={u} value={u}>{u}</option>)}
           </select>
         </FormField>
       </div>
@@ -689,49 +689,57 @@ export default function ProductsPage() {
 
   // ---------- colunas DataTable ----------
   const columns = [
-    { key: 'name', header: 'Produto', render: (row) => (
-      <>
-        <div className="font-medium">{row.name}</div>
-        <div className="text-xs text-muted-foreground">
-          {row.brand ? <>{row.brand} • </> : null}
-          {row.packSize?.qty ? <>Emb.: {row.packSize.qty} {row.packSize.unit} • </> : null}
-          {row.fullOnOpen ? 'baixa inteira ao abrir' : null}
-        </div>
-      </>
-    )},
-    { key: 'type', header: 'Tipo', render: (row) => (
-      <span className="inline-flex rounded-full px-2 py-0.5 text-xs bg-muted">
-        {row.type === 'sellable' ? 'Vendável' : 'Ingrediente'}
-      </span>
-    )},
+    {
+      key: 'name', header: 'Produto', render: (row) => (
+        <>
+          <div className="font-medium">{row.name}</div>
+          <div className="text-xs text-muted-foreground">
+            {row.brand ? <>{row.brand} • </> : null}
+            {row.packSize?.qty ? <>Emb.: {row.packSize.qty} {row.packSize.unit} • </> : null}
+            {row.fullOnOpen ? 'baixa inteira ao abrir' : null}
+          </div>
+        </>
+      )
+    },
+    {
+      key: 'type', header: 'Tipo', render: (row) => (
+        <span className="inline-flex rounded-full px-2 py-0.5 text-xs bg-muted">
+          {row.type === 'sellable' ? 'Vendável' : 'Ingrediente'}
+        </span>
+      )
+    },
     { key: 'unit', header: 'Unidade base', render: (row) => (row.unitBase || row.unit) },
     { key: 'saldo', header: 'Saldo', render: (row) => row.saldoFmt },
     { key: 'avgCost', header: 'Custo médio', render: (row) => row.avgCostFmt },
     { key: 'valor', header: 'Valor em estoque', render: (row) => row.valorFmt },
-    { key: 'status', header: 'Status', render: (row) => (
-      <span className={
-        row.status.kind === 'low'
-          ? 'inline-flex rounded-full px-2 py-0.5 text-xs bg-red-100 text-red-700'
-          : row.status.kind === 'high'
-          ? 'inline-flex rounded-full px-2 py-0.5 text-xs bg-amber-100 text-amber-700'
-          : 'inline-flex rounded-full px-2 py-0.5 text-xs bg-emerald-100 text-emerald-700'
-      }>
-        {row.status.label}
-      </span>
-    )},
-    { key: 'actions', header: 'Ações', className: 'w-[340px]', render: (row) => (
-      <div className="flex flex-wrap gap-2">
-        <Button variant="outline" onClick={() => navigate(`/purchases?productId=${row._raw.id}`)}>
-          Comprar
-        </Button>
-        <Button variant="secondary" onClick={() => startEdit(row._raw)} className="inline-flex items-center gap-2">
-          <Edit3 className="h-4 w-4" /> Editar
-        </Button>
-        <Button variant="destructive" onClick={() => remove(row._raw)} className="inline-flex items-center gap-2">
-          <Trash2 className="h-4 w-4" /> Excluir
-        </Button>
-      </div>
-    )},
+    {
+      key: 'status', header: 'Status', render: (row) => (
+        <span className={
+          row.status.kind === 'low'
+            ? 'inline-flex rounded-full px-2 py-0.5 text-xs bg-red-100 text-red-700'
+            : row.status.kind === 'high'
+              ? 'inline-flex rounded-full px-2 py-0.5 text-xs bg-amber-100 text-amber-700'
+              : 'inline-flex rounded-full px-2 py-0.5 text-xs bg-emerald-100 text-emerald-700'
+        }>
+          {row.status.label}
+        </span>
+      )
+    },
+    {
+      key: 'actions', header: 'Ações', className: 'w-[340px]', render: (row) => (
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" onClick={() => navigate(`/purchases?productId=${row._raw.id}`)}>
+            Comprar
+          </Button>
+          <Button variant="secondary" onClick={() => startEdit(row._raw)} className="inline-flex items-center gap-2">
+            <Edit3 className="h-4 w-4" /> Editar
+          </Button>
+          <Button variant="destructive" onClick={() => remove(row._raw)} className="inline-flex items-center gap-2">
+            <Trash2 className="h-4 w-4" /> Excluir
+          </Button>
+        </div>
+      )
+    },
   ]
 
   const tableData = products.map((p) => {
@@ -816,7 +824,7 @@ export default function ProductsPage() {
               {/* Filtros rápidos */}
               <div className="mb-3 flex items-center gap-3">
                 <label className="inline-flex items-center gap-2 text-sm">
-                  <input type="checkbox" checked={onlyBelowMin} onChange={e=>setOnlyBelowMin(e.target.checked)} />
+                  <input type="checkbox" checked={onlyBelowMin} onChange={e => setOnlyBelowMin(e.target.checked)} />
                   Apenas abaixo do mínimo
                 </label>
               </div>
@@ -871,8 +879,8 @@ export default function ProductsPage() {
                         row.status.kind === 'low'
                           ? 'inline-flex rounded-full px-2 py-0.5 bg-red-100 text-red-700'
                           : row.status.kind === 'high'
-                          ? 'inline-flex rounded-full px-2 py-0.5 bg-amber-100 text-amber-700'
-                          : 'inline-flex rounded-full px-2 py-0.5 bg-emerald-100 text-emerald-700'
+                            ? 'inline-flex rounded-full px-2 py-0.5 bg-amber-100 text-amber-700'
+                            : 'inline-flex rounded-full px-2 py-0.5 bg-emerald-100 text-emerald-700'
                       }>
                         {row.status.label}
                       </span>
